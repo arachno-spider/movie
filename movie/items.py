@@ -9,6 +9,9 @@ class MovieItem(scrapy.Item):
     url = scrapy.Field()
     rating = scrapy.Field()
     quote = scrapy.Field()
-    info = scrapy.Field()
+    info = scrapy.Field()  # 原始“年份 / 国家 / 类型”字符串
+    year = scrapy.Field()
+    country = scrapy.Field()
+    genres = scrapy.Field()
     rank = scrapy.Field()
     cover = scrapy.Field()

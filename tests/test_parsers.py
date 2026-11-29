@@ -51,6 +51,9 @@ def test_parse_douban_top250():
         "rating": "9.7",
         "quote": "希望让人自由。",
         "info": "1994 / 美国 / 犯罪 剧情",
+        "year": "1994",
+        "country": "美国",
+        "genres": "犯罪 剧情",
         "rank": "1",
         "cover": "a.jpg",
     }

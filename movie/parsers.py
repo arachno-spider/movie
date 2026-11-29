@@ -26,13 +26,18 @@ def parse_douban_top250(html: str, base: str = DOUBAN_BASE) -> list[dict]:
             continue
         href = (link.get("href") or "").strip()
         cover = item.select_one(".pic img")
+        info = _text(item.select_one(".bd p"))
+        parts = [part.strip() for part in info.split(" / ")] if info else []
         movies.append(
             {
                 "title": _text(item.select_one(".hd span.title")),
                 "url": urljoin(base, href) if href else None,
                 "rating": _text(item.select_one(".star .rating_num")),
                 "quote": _text(item.select_one(".inq")),
-                "info": _text(item.select_one(".bd p")),
+                "info": info,
+                "year": parts[0] if len(parts) > 0 else "",
+                "country": parts[1] if len(parts) > 1 else "",
+                "genres": parts[2] if len(parts) > 2 else "",
                 "rank": _text(item.select_one(".pic em")),
                 "cover": (cover.get("src") or "").strip() if cover else None,
             }
