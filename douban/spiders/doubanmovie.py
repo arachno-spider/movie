@@ -73,8 +73,6 @@ class PachongSpider(Spider):
         #                       data={
         #                              'source':'None',
         #                              'redir':'https://www.douban.com/people/60012975/',
-        #                              'form_email':'605976809@163.com',
-        #                              'form_password':'123456789',
         #
         #                              'remember':'on',
         #                              'login':u'登录'
@@ -91,8 +89,8 @@ class PachongSpider(Spider):
                                             # headers = self.headers,
                                             formdata={'source':'None',
                                                       'redir':'https://www.douban.com/people/unlucky_strike/',
-                                                      'form_email':'605976809@163.com',
-                                                      'form_password':'123456789',
+                                                      'form_email':os.environ.get('DOUBAN_EMAIL', ''),
+                                                      'form_password':os.environ.get('DOUBAN_PASSWORD', ''),
                                                       'captcha-solution':captch,
                                                       'captcha-id':captchaID,
                                                       'remember':'on',
@@ -104,8 +102,8 @@ class PachongSpider(Spider):
                                             # headers = self.headers,
                                             formdata={'source':'None',
                                                       'redir':'https://www.douban.com/people/unlucky_strike/',
-                                                      'form_email':'605976809@163.com',
-                                                      'form_password':'123456789',
+                                                      'form_email':os.environ.get('DOUBAN_EMAIL', ''),
+                                                      'form_password':os.environ.get('DOUBAN_PASSWORD', ''),
                                                       'remember':'on',
                                                       'login':u'登录'},
                                             callback=self.parse)
@@ -235,7 +233,7 @@ class PachongSpider(Spider):
                 notesUrl = site.xpath('div/a[1]/@href').extract()[0]
                 # print notesUrl
                 yield Request(url=notesUrl,callback=self.note_parse)
-            except IndexError,msg:
+            except IndexError as msg:
                 pass
 
         if hxs.xpath('//*[@class="paginator"]/span[@class="next"]/a/@href').extract():

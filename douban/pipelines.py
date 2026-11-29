@@ -59,8 +59,8 @@ class DoubanPipeline(object):
             self.dbpool = adbapi.ConnectionPool(
                 'MySQLdb',
                 db = "test",
-                user = 'root',
-                passwd = '1234',
+                user = os.environ.get('MYSQL_USER', 'root'),
+                passwd = os.environ.get('MYSQL_PASSWORD', ''),
                 cursorclass = MySQLdb.cursors.DictCursor,
                 charset = 'utf8',
                 use_unicode = False
@@ -71,7 +71,7 @@ class DoubanPipeline(object):
 
     def process_doubanbook(self, item):
         #创建到数据库的连接，echo=ture表示用logging输出调试结果
-        mysql_engine = create_engine("mysql://root:123456@localhost:3306/test?charset=utf8&use_unicode=0",echo=True)
+        mysql_engine = create_engine(os.environ.get("MYSQL_URL", "mysql://root@localhost:3306") + "/test?charset=utf8&use_unicode=0", echo=True)
         #跟踪表属性
         metadata = MetaData(mysql_engine)
         user_table = Table('DoubanbookItem',metadata,autoload=True,autoload_with=mysql_engine)
@@ -91,7 +91,7 @@ class DoubanPipeline(object):
                 tx.excecute('insert into book values (%s, %s)', (item['title'][i], item['link'][i]))
 
     def process_doubanmovie(self, item):
-        mysql_engine = create_engine("mysql://root:123456@localhost:3306/Doubanmovie?charset=utf8&use_unicode=0",echo=True)
+        mysql_engine = create_engine(os.environ.get("MYSQL_URL", "mysql://root@localhost:3306") + "/Doubanmovie?charset=utf8&use_unicode=0", echo=True)
         metadata = MetaData(mysql_engine)
         if 'ratingdate' in item.keys():
             if item['userID'][0]+item['movieID'][0] not in self.duplicates['reviewsItem']:
